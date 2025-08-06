@@ -1,36 +1,83 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+
+# AI Chat App
+
+Assistant IA built with Next.js 13+ (App Router) and OpenAI API (streaming responses).
+
+---
+
+## Features
+
+- Chat interface with streaming responses from OpenAI
+- System, user, assistant message roles
+- Loading indicator while waiting for AI response
+- Clean and responsive UI
+- Uses Next.js API route to proxy OpenAI requests
+- Environment variables for API keys
+- Error handling
+
+---
+
+## Tech Stack
+
+- Next.js 15
+- React 19
+- OpenAI API (GPT-3.5 Turbo)
+- TypeScript
+- CSS (custom styles)
+- Vercel deployment ready
+
+---
 
 ## Getting Started
 
-First, run the development server:
+1. Clone the repo
+
+```bash
+git clone https://github.com/your-username/ai-chat-app.git
+cd ai-chat-app
+````
+
+2. Install dependencies
+
+```bash
+npm install
+```
+
+3. Create `.env.local` file in the root directory:
+
+```env
+OPENAI_API_KEY=your_openai_api_key_here
+```
+
+4. Run the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to see the app.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-## Learn More
+## Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+/app
+  /api/chat/route.ts  # API route handling chat requests
+/components
+  ChatInterface.tsx   # Main chat UI component
+/app/layout.tsx       # Root layout, fonts, metadata
+/app/globals.css      # Global styles
+.env.local            # Environment variables (ignored by git)
+next.config.js        # Next.js config
+package.json          # Project dependencies & scripts
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Troubleshooting
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+* Make sure you have the correct OpenAI API key.
+* Port 3000 might be busy; the dev server will switch automatically to 3001 or 3002.
+* If you get a 429 error, your OpenAI quota is exceeded.
